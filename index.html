@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#060911">
+<meta name="description" content="AEGIS — Global Organization Platform">
+<title>AEGIS — Global Organization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+:root{
+  --bg:#060911;
+  --surface:#0c1424;
+  --surface-2:#111d33;
+  --ln:#1f2e47;
+  --ln-hi:#364d73;
+  --tx:#f0f3f8;
+  --mu:#8a99b3;
+  --gold:#cfa968;
+  --gold-light:#ebd7a6;
+  --blue:#7fa6d6;
+  --ok:#7ec699;
+  --bad:#e28b8a;
+  --serif:Newsreader,Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg)}
+body{
+  min-height:100dvh;
+  background:
+    radial-gradient(900px 520px at 85% -5%,rgba(28,49,84,.55),transparent 65%),
+    radial-gradient(700px 500px at 10% 90%,rgba(207,169,104,.07),transparent 60%),
+    var(--bg);
+  color:var(--tx);
+  font:15px/1.55 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hidden{display:none!important}
+
+/* Shell & Header */
+.shell{
+  width:100%;
+  max-width:1380px;
+  margin:0 auto;
+  padding:max(14px,env(safe-area-inset-top)) clamp(14px,3vw,36px) max(24px,env(safe-area-inset-bottom));
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2em;min-width:0}
+.brand-title{font-size:16px;line-height:1.1}
+.brand small{display:block;font-size:11px;font-weight:500;letter-spacing:.03em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk svg{width:26px;height:31px;display:block;flex:none}
+.acts{display:flex;gap:8px;align-items:center;flex:none}
+.btn{
+  border:1px solid var(--ln);
+  background:rgba(12,20,36,.85);
+  border-radius:10px;
+  padding:7px 12px;
+  font-size:13px;
+  font-weight:500;
+  transition:border-color .2s,background-color .2s,transform .15s;
+}
+.btn:hover{border-color:var(--ln-hi);background:var(--surface-2)}
+.btn:active{transform:scale(.97)}
+
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid rgba(126,198,153,.35);
+  background:rgba(126,198,153,.08);
+  color:#a8dfc0;
+  border-radius:99px;
+  padding:3px 10px;
+  font-size:11.5px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.pill.off{border-color:#3a475e;background:transparent;color:var(--mu)}
+.pill.off:before{background:#687a91;box-shadow:none}
+.pill.warn{border-color:rgba(207,169,104,.4);background:rgba(207,169,104,.1);color:var(--gold-light)}
+.pill.warn:before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+/* Hero & Login */
+.hero{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(300px,420px);
+  gap:clamp(24px,5vw,80px);
+  align-items:center;
+  min-height:calc(100dvh - 120px);
+  padding:24px 0 36px;
+}
+.globe{
+  position:absolute;
+  left:-12%;
+  top:50%;
+  width:min(125vw,840px);
+  aspect-ratio:1;
+  transform:translateY(-50%);
+  pointer-events:none;
+  opacity:.88;
+}
+.copy,.card{position:relative;z-index:1;min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+.hero h1{
+  font:500 clamp(38px,6.5vw,84px)/1.02 var(--serif);
+  letter-spacing:-.025em;
+  margin:0;
+  background:linear-gradient(180deg,#ffffff 20%,#b9c6db 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.lead{max-width:34em;color:#b4c1d6;font-size:clamp(15px,1.8vw,17.5px);margin:18px 0 0;line-height:1.6}
+.manifesto{
+  margin-top:26px;
+  padding-left:14px;
+  border-left:2px solid rgba(207,169,104,.45);
+  color:#95a5bf;
+  font:italic 15px/1.5 var(--serif);
+  max-width:36em;
+}
+.card{
+  width:100%;
+  background:rgba(12,20,36,.92);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid #2b3d5c;
+  border-radius:20px;
+  padding:clamp(20px,3vw,32px);
+  box-shadow:0 28px 70px rgba(0,0,0,.65);
+}
+.card h2{font:500 26px/1.2 var(--serif);margin:0 0 16px}
+.f{margin:14px 0}
+.f label{display:block;color:#b4c1d3;font-size:13px;margin-bottom:6px}
+input,select{
+  width:100%;
+  max-width:100%;
+  padding:12px 13px;
+  background:#070d18;
+  border:1px solid #2b3f5e;
+  border-radius:10px;
+  font-size:15px;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+input:focus,select:focus{border-color:#8aa9c9;box-shadow:0 0 0 3px rgba(127,166,214,.16)}
+.pw{display:flex;width:100%}
+.pw input{border-radius:10px 0 0 10px;min-width:0}
+.pw button{border:1px solid #2b3f5e;border-left:0;background:#101d32;border-radius:0 10px 10px 0;padding:0 13px;font-size:13px;white-space:nowrap}
+.gold{
+  border:0;border-radius:10px;padding:13px 18px;
+  font-weight:700;color:#140f06;
+  background:linear-gradient(105deg,#b89452,#ebd7a6);
+  transition:filter .2s,transform .15s;
+}
+.gold:hover{filter:brightness(1.07)}
+.gold:active{transform:scale(.985)}
+.gold:disabled{opacity:.55;cursor:wait}
+.full{width:100%;margin-top:6px}
+.msg{min-height:20px;margin-top:10px;font-size:13px;color:var(--gold);overflow-wrap:anywhere}
+.msg.error{color:var(--bad)}
+.msg.success{color:var(--ok)}
+.note{font-size:12px;color:var(--mu);margin:14px 0 0;padding-top:14px;border-top:1px solid var(--ln);line-height:1.5}
+.rise{animation:rise .85s cubic-bezier(.2,.7,.2,1) both}
+.d2{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+/* App Layout */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);gap:24px;padding-top:16px}
+main{min-width:0;width:100%}
+.side{
+  position:sticky;top:16px;align-self:start;
+  background:rgba(11,19,34,.92);
+  border:1px solid var(--ln);
+  border-radius:16px;
+  padding:12px;
+}
+.nav{display:grid;gap:4px}
+.nav button{
+  display:flex;gap:11px;align-items:center;
+  border:0;background:none;border-radius:10px;
+  padding:10px 12px;text-align:left;color:#aebbd0;font-size:14px;
+  transition:background-color .2s,color .2s;
+}
+.nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.nav button:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav button.on{background:#162642;color:#fff;box-shadow:inset 2.5px 0 var(--gold)}
+.me{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px 6px 4px;border-top:1px solid var(--ln);min-width:0}
+.av{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,#34496a,#17263c);
+  border:1px solid rgba(207,169,104,.3);
+  display:grid;place-items:center;color:var(--gold-light);font-weight:700;flex:none;
+}
+.me strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me small{color:var(--mu);font-size:12px}
+
+/* Page Header & Quote Banner */
+.ph{margin:2px 0 18px}
+.ph h1{font:500 clamp(26px,4.2vw,40px)/1.12 var(--serif);letter-spacing:-.015em;margin:0}
+.ph p{margin:6px 0 0;color:var(--mu);font-size:14.5px}
+.directive{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:linear-gradient(90deg,rgba(207,169,104,.11),rgba(17,29,51,.6));
+  border:1px solid rgba(207,169,104,.28);
+  border-radius:14px;
+  padding:12px 16px;
+  margin-bottom:16px;
+}
+.directive p{margin:0;font:italic 14.5px/1.45 var(--serif);color:#e4d9be}
+.directive span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap;font-weight:600}
+
+/* Panels & Grids */
+.panel{
+  background:linear-gradient(165deg,#111c30,#0b1322);
+  border:1px solid var(--ln);
+  border-radius:16px;
+  padding:clamp(16px,2.5vw,22px);
+  min-width:0;
+}
+.panel h3{margin:0 0 8px;font-size:16px;font-weight:600}
+.panel p{color:var(--mu);margin:6px 0;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
+.tile{padding:14px 16px}
+.tile small{color:var(--mu);font-size:12px;display:block}
+.tile b{display:block;font:500 clamp(20px,3vw,25px)/1.2 var(--serif);margin-top:4px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;align-items:start}
+
+.acl{display:grid;gap:8px;margin-top:12px}
+.acl>div{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:#08101e;
+  min-width:0;
+}
+.acl .l{color:var(--mu);font-size:13px;flex:none}
+.acl b{font-weight:600;font-size:13.5px;overflow-wrap:anywhere;text-align:right;min-width:0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.cell{border:1px solid var(--ln);border-radius:12px;padding:16px;background:#091120;transition:border-color .2s}
+.cell.on{border-color:var(--gold);background:linear-gradient(160deg,#131f36,#091120)}
+.cell b{display:block;font:500 18px var(--serif);margin-bottom:6px}
+.cell p{margin:0;color:var(--mu);font-size:13px}
+
+/* Rank List */
+.rk{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--ln)}
+.rk:first-child{border:0;padding-top:4px}
+.rk svg{width:46px;height:54px}
+.rk b{font:500 19px var(--serif);display:block}
+.rk.on b{color:var(--gold)}
+.rk p{margin:3px 0 0;font-size:13px}
+
+/* Globe Canvas */
+.gc{display:block;width:100%;aspect-ratio:16/10;min-height:220px;max-height:480px}
+
+/* Digital ID Card - Mobile Safe */
+.id{
+  position:relative;
+  width:100%;
+  max-width:490px;
+  min-height:205px;
+  border-radius:18px;
+  padding:clamp(16px,3.5vw,24px);
+  background:linear-gradient(135deg,#192945 0%,#09111f 65%);
+  border:1px solid #41587c;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .18s ease-out;
+}
+.id:after{
+  content:"";position:absolute;inset:-50% -20%;
+  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.12) 50%,transparent 58%);
+  transform:translateX(var(--sx,-35%));
+  transition:transform .18s ease-out;
+  pointer-events:none;
+}
+.r{display:flex;gap:12px;align-items:center;min-width:0}
+.id .ins{width:clamp(46px,12vw,66px);flex:none}
+.id h2{font:500 clamp(19px,4.8vw,26px)/1.15 var(--serif);margin:0;overflow-wrap:anywhere}
+.wm{letter-spacing:.18em;font-size:14px}
+.id small{display:block;color:var(--mu);font-size:11.5px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+.g b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Archives UI */
+.arch-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:1px solid var(--ln);background:#08101e;color:var(--mu);
+  border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:500;white-space:nowrap;
+  transition:all .2s;
+}
+.tab:hover{border-color:var(--ln-hi);color:#fff}
+.tab.on{background:rgba(207,169,104,.15);border-color:var(--gold);color:var(--gold-light)}
+.search-box{flex:1 1 210px;max-width:300px}
+.search-box input{padding:8px 12px;font-size:13.5px;border-radius:99px}
+
+.arch-list{display:grid;gap:10px}
+.arch-item{
+  border:1px solid var(--ln);
+  background:linear-gradient(145deg,#0c1526,#080e1a);
+  border-radius:14px;
+  padding:15px 16px;
+  transition:border-color .2s,transform .15s;
+  cursor:pointer;
+}
+.arch-item:hover{border-color:var(--gold);transform:translateY(-1px)}
+.arch-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12px;color:var(--mu)}
+.arch-code{font-family:monospace;color:var(--gold);font-size:12px;letter-spacing:.04em}
+.arch-item h4{margin:0 0 6px;font:500 18px/1.3 var(--serif);color:#f3f6fb}
+.arch-item p{margin:0;color:#9fb0c9;font-size:13.5px;line-height:1.5}
+.arch-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.05);font-size:12px;color:var(--blue)}
+
+/* Modal for Archive Reading */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(3,6,12,.82);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:grid;place-items:center;padding:16px;z-index:50;
+}
+.modal{
+  width:100%;max-width:640px;max-height:85dvh;overflow-y:auto;
+  background:#0d1628;border:1px solid #354c70;border-radius:18px;
+  padding:clamp(18px,3.5vw,28px);box-shadow:0 30px 90px rgba(0,0,0,.85);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.modal h2{font:500 clamp(21px,4vw,27px)/1.25 var(--serif);margin:6px 0 0}
+.modal-body{color:#c5d1e3;font-size:14.5px;line-height:1.7;margin-top:14px}
+.modal-body p{margin:0 0 12px}
+.modal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:6px;background:#132038;color:#9eb2cf;border:1px solid #243757}
+
+.empty{padding:24px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:12px;font-size:14px}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form2 .w{grid-column:1/-1;margin-top:6px}
+.toast{position:fixed;right:16px;bottom:max(76px,calc(env(safe-area-inset-bottom) + 68px));max-width:calc(100vw - 32px);background:#16263f;border:1px solid #526b83;border-radius:12px;padding:12px 16px;box-shadow:0 20px 50px #0009;z-index:40;font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);color:#6f8296;font-size:12px}
+
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+
+/* Responsive Breakpoints */
+@media(max-width:920px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:12px;gap:24px}
+  .globe{left:50%;top:40px;width:130vw;transform:translateX(-50%);opacity:.45}
+  .copy{padding:4vw 0 0}
+  .two{grid-template-columns:1fr}
+  .app{grid-template-columns:1fr;gap:14px;padding-bottom:68px}
+  .side{
+    position:fixed;left:0;right:0;bottom:0;top:auto;
+    z-index:30;border-radius:16px 16px 0 0;
+    border-left:0;border-right:0;border-bottom:0;
+    padding:8px 8px max(8px,env(safe-area-inset-bottom));
+    background:rgba(9,15,28,.95);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 -10px 30px rgba(0,0,0,.6);
+  }
+  .nav{
+    display:flex;
+    overflow-x:auto;
+    gap:4px;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{
+    flex-direction:column;
+    gap:4px;
+    padding:7px 11px;
+    font-size:11px;
+    white-space:nowrap;
+    flex:0 0 auto;
+    border-radius:10px;
+  }
+  .nav button.on{box-shadow:inset 0 -2px var(--gold)}
+  .me{display:none}
+  .foot{margin-bottom:16px}
+}
+@media(max-width:640px){
+  #sess,.brand small{display:none}
+  .directive{flex-direction:column;align-items:flex-start;gap:6px}
+  .search-box{max-width:100%;width:100%}
+  .form2{grid-template-columns:1fr}
+  .rk{grid-template-columns:40px minmax(0,1fr);gap:10px}
+  .rk .pill{grid-column:2;justify-self:start;margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e5b8"/><stop offset=".5" stop-color="#b48d47"/><stop offset="1" stop-color="#ecd9a2"/></linearGradient>
+<linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#8795a8"/><stop offset="1" stop-color="#dfe6ee"/></linearGradient>
+</defs></svg>
+
+<div class="shell">
+ <header class="top">
+  <div class="brand">
+    <span class="mk" id="m0"></span>
+    <div>
+      <div class="brand-title">AEGIS</div>
+      <small data-i="tag"></small>
+    </div>
+  </div>
+  <div class="acts">
+    <span class="pill hidden" id="sess" data-i="session"></span>
+    <button class="btn" id="lang" type="button" aria-label="Language">TR</button>
+    <button class="btn hidden" id="out" type="button" data-i="signout"></button>
+  </div>
+ </header>
+
+ <section id="loginView" class="hero">
+  <canvas class="globe" id="gl" aria-hidden="true"></canvas>
+  <div class="copy rise">
+    <div class="eyebrow" data-i="eyebrow"></div>
+    <h1 data-i="head"></h1>
+    <p class="lead" data-i="intro"></p>
+    <blockquote class="manifesto" data-i="manifesto"></blockquote>
+  </div>
+  <form class="card rise d2" id="loginForm">
+   <h2 data-i="verify"></h2>
+   <div class="f"><label for="loginIdentity" data-i="lid"></label><input id="loginIdentity" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="FOUNDER-05" required></div>
+   <div class="f"><label for="password" data-i="password"></label><div class="pw"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="togglePassword" data-i="show"></button></div></div>
+   <button class="gold full" id="loginSubmit" type="submit" data-i="enter"></button>
+   <div class="msg" id="loginMessage" role="status" aria-live="polite"></div>
+   <p class="note" data-i="notice"></p>
+  </form>
+ </section>
+
+ <section id="appView" class="app hidden">
+  <aside class="side">
+    <nav class="nav" id="nav"></nav>
+    <div class="me">
+      <div class="av" id="av">A</div>
+      <div style="min-width:0">
+        <strong id="sideName"></strong>
+        <small id="sideRole"></small>
+      </div>
+    </div>
+  </aside>
+  <main>
+    <div class="ph">
+      <h1 id="pageTitle"></h1>
+      <p id="pageSubtitle"></p>
+    </div>
+    <div id="pageContent"></div>
+  </main>
+ </section>
+
+ <footer class="foot"><span>AEGIS Global Organization</span><span>© <span id="year"></span></span></footer>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<div id="archModal" class="modal-bg hidden" role="dialog" aria-modal="true"></div>
+
+<script type="module">
+const SUPABASE_URL="https://pdfjncizpxaqnhffvqsb.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ASDgPo4dWqT8J3bpvYB4dw_F7QE_LzZ";
+const CREATE_MEMBER_FUNCTION="admin-create-member";
+const RANK={recruit:1,officer:2,general:3,director:4,founder:5};
+const NAMES={recruit:"Recruit",officer:"Officer",general:"General",director:"Director",founder:"Founder"};
+const DIVS=["Administration","Research","Technology","Operations","Public Affairs","Communications"];
+const MIN={admin:"director",archives:"general",activity:"officer"};
+const IC={
+  overview:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  identity:"M3 6h18v12H3zM7 11h4M7 14h6M15 10h3v4h-3z",
+  rank:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",
+  org:"M4 20V8l8-4 8 4v12M9 20v-6h6v6",
+  global:"M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
+  personnel:"M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a2.5 2.5 0 100-5M21 19c0-2-1.5-3.6-4-4",
+  admin:"M12 8v8M8 12h8M4 4h16v16H4z",
+  archives:"M4 5h16v4H4zM6 9v10h12V9M10 13h4",
+  activity:"M3 12h4l3-8 4 16 3-8h4"
+};
+const MARK='<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8l-2 22c-3 9-9 13-15 16C14 43 8 39 5 30L3 8z" fill="none" stroke="url(#gd)" stroke-width="2"/><path d="m20 13 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="url(#gd)"/></svg>';
+
+let sb=null,profile=null,page="overview",archCat="all",archQuery="",lang=localStorage.getItem("aegis-language")||"tr";
+const $=id=>document.getElementById(id);
+
+const D={
+  tag:["Küresel organizasyon platformu","Global organization platform"],
+  eyebrow:["KÜRESEL KOMUTA VE İSTİHBARAT AĞI","GLOBAL COMMAND & INTELLIGENCE NETWORK"],
+  head:["Erişim hak edilir.","Access is earned."],
+  intro:["Sınırların ötesinde düzen, hız ve öngörü inşa eden seçkin kadrolar için dijital kimlik ve komuta platformu.","The digital identity and command platform for elite cadres building order, speed, and foresight beyond borders."],
+  manifesto:["“Dünya gürültüyle yön değiştirmez; sessizce hazırlananların iradesiyle şekillenir.”","“The world does not shift with noise; it is shaped by the will of those who prepare in silence.”"],
+  verify:["Kimlik doğrulama","Identity verification"],
+  lid:["Kullanıcı kimliği veya e-posta","Identity or email"],
+  password:["Şifre","Password"],
+  show:["Göster","Show"],
+  hide:["Gizle","Hide"],
+  enter:["Portala giriş","Enter portal"],
+  notice:["Üyelik herkese açık değildir. Davetleri yalnızca yetkili yöneticiler oluşturur. Şifrenizi kimseyle paylaşmayın.","Membership is not public. Only authorized administrators create invitations. Never share your password."],
+  signing:["Kimlik doğrulanıyor…","Verifying identity…"],
+  signedOut:["Oturum kapatıldı.","You have signed out."],
+  loginConfig:["Supabase bağlantı ayarları eksik.","Supabase connection settings are missing."],
+  network:["Bağlantı kurulamadı. İnternet bağlantınızı kontrol edin.","Connection failed. Check your internet connection."],
+  profileInactive:["Profiliniz aktif değil. Hesabın yönetici tarafından etkinleştirilmesi gerekir.","Your profile is not active. An administrator must activate the account."],
+  identityMissing:["Bu kullanıcı kimliği bulunamadı.","This identity was not found."],
+  identityError:["Kullanıcı kimliği çözümlenemedi. Supabase RPC ayarını kontrol edin.","Identity lookup failed. Check the Supabase RPC configuration."],
+  signout:["Çıkış yap","Sign out"],
+  session:["Oturum doğrulandı","Session verified"],
+  overview:["Komuta merkezi","Command center"],
+  identity:["Dijital kimlik","Digital identity"],
+  rank:["Rütbe ve armalar","Rank and insignia"],
+  org:["Organizasyon","Organization"],
+  global:["Küresel ağ","Global network"],
+  personnel:["Personel","Personnel"],
+  admin:["Yönetim","Administration"],
+  archives:["Arşivler","Archives"],
+  activity:["İşlem kayıtları","Activity records"],
+  welcome:["Hoş geldiniz","Welcome"],
+  directiveLabel:["GÜNLÜK DİREKTİF","DAILY DIRECTIVE"],
+  directiveText:["“Belirsizlik çağında en büyük güç, doğrulanmış bilgiye herkesten önce sahip olmaktır.”","“In an age of uncertainty, the greatest power is holding verified intelligence before anyone else.”"],
+  s_identity:["AEGIS personel kimliğiniz ve şifreli erişim mührünüz.","Your AEGIS personnel credential and encrypted access seal."],
+  s_rank:["Beş komuta kademesi ve yetki hiyerarşisi.","Five command tiers and authority hierarchy."],
+  s_org:["AEGIS operasyonel birimleri ve görev dağılımı.","AEGIS operational divisions and deployment."],
+  s_global:["Dört kıtada aktif düğüm noktaları ve saha varlığı.","Active nodes and field presence across four continents."],
+  s_personnel:["Personel kayıtlarına erişim veritabanı politikalarıyla sınırlıdır.","Personnel record access is limited by database policies."],
+  s_admin:["Yeni personel daveti oluşturun.","Create a new personnel invitation."],
+  s_archives:["Son 30 güne ait küresel durum raporları ve stratejik kayıtlar.","Global situation reports and strategic records from the last 30 days."],
+  s_activity:["Hesap ve organizasyon işlem geçmişi.","Account and organization history."],
+  status:["Hesap durumu","Account status"],
+  lvl:["Erişim düzeyi","Access level"],
+  div:["Birim","Division"],
+  since:["Katılım tarihi","Member since"],
+  active:["Aktif","Active"],
+  pending:["Beklemede","Pending"],
+  pid:["Personel kimliği","Personnel ID"],
+  login:["Giriş adı","Login name"],
+  ver:["Doğrulama","Verification"],
+  verified:["Doğrulandı","Verified"],
+  details:["Kimlik ayrıntıları","Credential details"],
+  access:["Yetki matrisi","Authority matrix"],
+  accessTxt:["Bölümler rütbenize göre açılır. Tüm yetkiler sunucu katmanında doğrulanır.","Sections unlock with your rank. All permissions are enforced at the server layer."],
+  open:["Açık","Open"],
+  locked:["Kilitli","Locked"],
+  r1:["Giriş seviyesi. Kendi dijital kimliğine erişir.","Entry level. Access to your own digital identity."],
+  r2:["Sistem ve saha işlem kayıtlarını görüntüler.","Can view system and field activity records."],
+  r3:["Korumalı küresel arşivlere ve durum raporlarına erişir.","Can open protected global archives and situation reports."],
+  r4:["General kademesine kadar davet oluşturur.","Can invite members up to General."],
+  r5:["Director dahil tüm kadrolara davet oluşturur.","Can invite members up to Director."],
+  you:["Düzeyiniz","Your level"],
+  yourDiv:["Biriminiz","Your division"],
+  am:["Amerika","Americas"],
+  eu:["Avrupa","Europe"],
+  mea:["Orta Doğu ve Afrika","Middle East and Africa"],
+  apac:["Asya-Pasifik","Asia-Pacific"],
+  amDesc:["New York & San Francisco düğümleri aktif. Veri akışı stabil.","New York & San Francisco nodes active. Data stream stable."],
+  euDesc:["Londra, Zürih ve İstanbul hatlarında kesintisiz senkronizasyon.","Seamless synchronization across London, Zurich, and Istanbul lines."],
+  meaDesc:["Dubai ve Nairobi saha istasyonları yüksek hazırlık seviyesinde.","Dubai and Nairobi field stations on high readiness."],
+  apacDesc:["Singapur ve Tokyo altyapı düğümleri tam kapasite çalışıyor.","Singapore and Tokyo infrastructure nodes operating at full capacity."],
+  dirTxt:["Güvenlik politikası yalnızca kendi profilinizi okumanıza izin verir. Tüm personeli listelemek için güvenli bir sunucu fonksiyonu gerekir.","The security policy lets you read only your own profile. Listing all personnel needs a secure server function."],
+  create:["Yeni personel daveti","New personnel invitation"],
+  rule:["Director, Founder veya başka bir Director oluşturamaz. Founder, Director dahil alt seviyelerde davet oluşturabilir.","A Director cannot create a Founder or another Director. A Founder can invite members at lower levels, including Directors."],
+  fullName:["Ad soyad","Full name"],
+  email:["E-posta","Email"],
+  send:["Davet oluştur","Create invitation"],
+  verifying:["Davet yetkisi doğrulanıyor…","Verifying invitation permissions…"],
+  sent:["Davet isteği sunucuya gönderildi. E-posta davetini kontrol edin.","Invitation request sent. Check the invitation email."],
+  created:["Davet oluşturuldu.","Invitation created."],
+  inviteError:["Davet oluşturulamadı.","Could not create invitation."],
+  inviteFailed:["İstek başarısız oldu. Fonksiyon ve yetki ayarlarını kontrol edin.","The request failed. Check the function and permission settings."],
+  denied:["Bu bölüme erişim yetkiniz bulunmuyor.","You are not authorized to access this section."],
+  catAll:["Tümü (Son 30 Gün)","All (Last 30 Days)"],
+  catGlobal:["Küresel Gelişmeler","Global Affairs"],
+  catOps:["Operasyon & Altyapı","Operations & Infra"],
+  catIntel:["İstihbarat & Analiz","Intelligence & Analysis"],
+  searchPh:["Arşivlerde ara (örn. Cenevre, Uydu, Protokol)…","Search archives (e.g. Geneva, Satellite, Protocol)…"],
+  readDoc:["Raporu incele →","Inspect report →"],
+  close:["Kapat","Close"],
+  noMatch:["Arama kriterlerinize uygun arşiv kaydı bulunamadı.","No archive records match your search criteria."],
+  none_activity:["İşlem tabloları ve sunucu tarafı kayıt henüz kurulmadı.","Activity tables and server-side logging are not configured yet."]
+};
+
+/* Rich Archive Records (Last 30 Days - November 2026) */
+const ARCHIVES_DATA=[
+  {
+    id:"ARC-2026-1124",
+    dateTr:"24 Kasım 2026 (4 gün önce)",
+    dateEn:"24 Nov 2026 (4 days ago)",
+    cat:"global",
+    level:"LEVEL 03 • GENERAL+",
+    titleTr:"Cenevre Küresel Yapay Zeka ve Otonom Sistemler Mutabakatı",
+    titleEn:"Geneva Global AI & Autonomous Systems Accord",
+    summaryTr:"42 ülkenin katılımıyla imzalanan yeni şeffaflık protokolü, sınır ötesi otonom altyapılarda donanım düzeyinde doğrulama zorunluluğu getirdi.",
+    summaryEn:"Signed by 42 nations, the new transparency protocol mandates hardware-level verification across cross-border autonomous infrastructures.",
+    bodyTr:[
+      "24 Kasım 2026 tarihinde Cenevre'de tamamlanan kapalı oturumlarda, küresel veri merkezleri ve otonom karar ağları için bağlayıcı güvenlik standartları kabul edildi.",
+      "AEGIS Teknoloji ve Kamu İlişkileri birimleri, anlaşma metnindeki kriptografik kimlik doğrulama maddelerinin mevcut altyapımızla %100 uyumlu olduğunu raporladı. Önümüzdeki 60 gün içinde Avrupa ve Asya-Pasifik düğümlerinde ek denetim katmanları devreye alınacak.",
+      "Saha personelinin yeni regülasyon çerçevesindeki diplomatik temaslarda Standart Protokol-7 yönergelerini esas alması gerekmektedir."
+    ],
+    bodyEn:[
+      "During closed sessions concluded in Geneva on November 24, 2026, binding security standards for global data centers and autonomous decision networks were adopted.",
+      "AEGIS Technology and Public Affairs divisions reported that the cryptographic authentication clauses in the accord are 100% compatible with our current infrastructure. Additional audit layers will roll out across European and APAC nodes over the next 60 days.",
+      "Field personnel must adhere to Standard Protocol-7 guidelines during diplomatic engagements under this regulatory framework."
+    ],
+    tags:["Cenevre Zirvesi","Regülasyon","Otonom Sistemler","Protokol-7"]
+  },
+  {
+    id:"ARC-2026-1118",
+    dateTr:"18 Kasım 2026 (10 gün önce)",
+    dateEn:"18 Nov 2026 (10 days ago)",
+    cat:"ops",
+    level:"LEVEL 03 • GENERAL+",
+    titleTr:"Kuzey Atlantik Denizaltı Fiber Hatlarında Anomali ve Yönlendirme",
+    titleEn:"North Atlantic Subsea Fiber Anomaly & Rerouting",
+    summaryTr:"Kuzey Atlantik omurgasındaki üç ana veri hattında yaşanan eşzamanlı kesinti sonrası AEGIS trafiği düşük gecikmeli uydu ağına aktarıldı.",
+    summaryEn:"Following simultaneous disruptions on three main North Atlantic backbone cables, AEGIS traffic was seamlessly rerouted to low-latency satellite links.",
+    bodyTr:[
+      "18 Kasım sabaha karşı 03:14 UTC itibarıyla Kuzey Atlantik derin deniz kablolarında tespit edilen fiziksel sinyal kaybı, küresel finans ve iletişim ağlarında 4 saatlik gecikmelere yol açtı.",
+      "AEGIS Operasyon Merkezi, kesintinin 11. saniyesinde otonom yedekleme protokolünü tetikleyerek Londra-New York arası kritik veri akışını alçak yörünge (LEO) röle ağına aktardı. Sıfır paket kaybı ile operasyon sürdürüldü.",
+      "Olayın sismik aktivite mi yoksa koordineli bir müdahale mi olduğuna dair deniz tabanı tarama verileri Araştırma birimi tarafından incelenmektedir."
+    ],
+    bodyEn:[
+      "At 03:14 UTC on November 18, physical signal loss detected across North Atlantic deep-sea cables caused 4-hour delays across global financial and communications networks.",
+      "Within 11 seconds of the disruption, the AEGIS Operations Center triggered autonomous failover, shifting critical London–New York traffic to our LEO satellite relay network with zero packet loss.",
+      "Seabed sonar telemetry is currently under review by the Research division to determine whether the event was seismic or a coordinated interference."
+    ],
+    tags:["Denizaltı Fiber","LEO Uydu Ağı","Kriz Yönetimi","Kuzey Atlantik"]
+  },
+  {
+    id:"ARC-2026-1111",
+    dateTr:"11 Kasım 2026 (17 gün önce)",
+    dateEn:"11 Nov 2026 (17 days ago)",
+    cat:"intel",
+    level:"LEVEL 03 • GENERAL+",
+    titleTr:"Kuantum Sonrası Şifreleme (PQC) Geçiş Raporu — Faz II",
+    titleEn:"Post-Quantum Cryptography (PQC) Migration Report — Phase II",
+    summaryTr:"Küresel finans kurumlarını hedef alan yeni nesil şifre kırma girişimlerine karşı AEGIS çekirdek kimlik sistemi kafes tabanlı şifrelemeye geçirildi.",
+    summaryEn:"In response to next-gen decryption attempts targeting global financial institutions, AEGIS core identity systems migrated to lattice-based encryption.",
+    bodyTr:[
+      "Son bir ay içinde Doğu Avrupa ve Asya merkezli finansal takas ağlarında tespit edilen 'şimdi topla, sonra çöz' tipi veri sızıntısı girişimleri kritik seviyeye ulaştı.",
+      "AEGIS Teknoloji birimi, Faz II güncellemesini planlanandan 3 hafta önce tamamlayarak tüm personel kimlik kartlarını ve sunucu haberleşme kanallarını ML-KEM-1024 standardına yükseltti.",
+      "Tüm saha birimlerinin eski nesil donanım anahtarlarını 5 Aralık tarihine kadar yenilemesi zorunludur."
+    ],
+    bodyEn:[
+      "Over the past month, 'harvest now, decrypt later' data exfiltration attempts targeting Eastern European and Asian clearing networks reached critical levels.",
+      "The AEGIS Technology division completed Phase II migration 3 weeks ahead of schedule, upgrading all personnel credentials and server channels to the ML-KEM-1024 standard.",
+      "All field units are required to rotate legacy hardware keys prior to December 5."
+    ],
+    tags:["Siber Güvenlik","Kuantum Şifreleme","Kriptografi","Faz II"]
+  },
+  {
+    id:"ARC-2026-1104",
+    dateTr:"4 Kasım 2026 (24 gün önce)",
+    dateEn:"4 Nov 2026 (24 days ago)",
+    cat:"global",
+    level:"LEVEL 03 • GENERAL+",
+    titleTr:"Arktik Enerji Koridoru ve Nadir Toprak Elementleri Haritalaması",
+    titleEn:"Arctic Energy Corridor & Rare Earth Elements Mapping",
+    summaryTr:"Kuzey Kutbu buzullarındaki mevsimsel çekilme sonrası açılan yeni deniz ticaret rotaları ve kritik mineral rezervleri stratejik olarak kayıt altına alındı.",
+    summaryEn:"New maritime trade routes and critical mineral deposits exposed by seasonal Arctic ice retreat have been strategically cataloged.",
+    bodyTr:[
+      "Ekim sonu ve Kasım başında elde edilen yüksek çözünürlüklü uydu görüntüleri, Kuzey Deniz Rotası'nın yılın 9 ayı kesintisiz ticari geçişe elverişli hale geldiğini doğruladı.",
+      "Bölgedeki yeni nesil batarya ve yarı iletken üretimi için hayati önem taşıyan lityum ve neodimyum rezervleri üzerine 14 farklı devletin egemenlik ve arama hamleleri hız kazandı.",
+      "AEGIS Araştırma birimi, bölgedeki lojistik üslerin ve enerji nakil hatlarının 2027 projeksiyonunu içeren kapsamlı dosyasını komuta kademesinin erişimine açtı."
+    ],
+    bodyEn:[
+      "High-resolution satellite telemetry acquired in late October and early November confirmed that the Northern Sea Route is now viable for uninterrupted commercial transit 9 months a year.",
+      "Sovereignty claims and exploration moves by 14 nations have accelerated around lithium and neodymium deposits vital for next-gen battery and semiconductor manufacturing.",
+      "The AEGIS Research division has released its comprehensive 2027 projection dossier covering regional logistics bases and energy corridors."
+    ],
+    tags:["Arktik Rota","Nadir Elementler","Jeopolitik","2027 Projeksiyonu"]
+  },
+  {
+    id:"ARC-2026-1029",
+    dateTr:"29 Ekim 2026 (30 gün önce)",
+    dateEn:"29 Oct 2026 (30 days ago)",
+    cat:"ops",
+    level:"LEVEL 03 • GENERAL+",
+    titleTr:"İstanbul ve Singapur Bölgesel Komuta Düğümleri Kapasite Artışı",
+    titleEn:"Istanbul & Singapore Regional Command Nodes Capacity Expansion",
+    summaryTr:"Avrasya ve Asya-Pasifik veri trafiğindeki %340'lık artış nedeniyle iki stratejik merkezde yedekli kuantum-optik sunucu kümeleri devreye alındı.",
+    summaryEn:"Due to a 340% surge in Eurasian and APAC data traffic, redundant quantum-optical server clusters were commissioned at both strategic hubs.",
+    bodyTr:[
+      "Küresel tedarik zincirindeki yeniden yapılanma ve bölgesel kriz izleme talepleri doğrultusunda İstanbul (Avrupa/MEA köprüsü) ve Singapur (APAC merkezi) düğümlerinin işlem kapasitesi üç katına çıkarıldı.",
+      "Yeni altyapı, dış şebekeden tamamen bağımsız mikro-nükleer ve yüksek yoğunluklu batarya yedeklemesiyle 180 gün kesintisiz çalışabilme sertifikası aldı.",
+      "Bu gelişmeyle birlikte bölgesel personel doğrulama ve anlık istihbarat dağıtım süreleri 18 milisaniyenin altına indirildi."
+    ],
+    bodyEn:[
+      "In response to global supply chain restructuring and regional crisis monitoring demands, processing capacity at Istanbul (Europe/MEA bridge) and Singapore (APAC hub) was tripled.",
+      "The new infrastructure is certified for 180 days of off-grid autonomous operation via high-density battery and micro-grid backups.",
+      "Regional personnel verification and real-time intelligence distribution latency has dropped below 18 milliseconds."
+    ],
+    tags:["İstanbul Düğümü","Singapur Merkezi","Altyapı","Düşük Gecikme"]
+  }
+];
+
+const t=k=>(D[k]||[k,k])[lang==="tr"?0:1];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fd=d=>d?new Date(d).toLocaleDateString(lang==="tr"?"tr-TR":"en-GB",{day:"numeric",month:"short",year:"numeric"}):"—";
+const vt=f=>document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches?document.startViewTransition(f):f();
+const canSee=m=>!m||(RANK[profile?.role]||0)>=RANK[m];
+const pid=()=>"AG-"+profile.id.replace(/-/g,"").slice(0,6).toUpperCase();
+const lv=()=>`0${RANK[profile.role]} ${NAMES[profile.role]}`;
+const st=()=>t(profile.status==="active"?"active":"pending");
+
+function setMessage(id,msg,type=""){const e=$(id);if(!e)return;e.textContent=msg;e.className="msg"+(type?" "+type:"")}
+function notify(m){const e=$("toast");e.textContent=m;e.classList.remove("hidden");clearTimeout(notify.id);notify.id=setTimeout(()=>e.classList.add("hidden"),4000)}
+function translate(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$("lang").textContent=lang.toUpperCase()}
+
+const ins=(n,c="")=>{
+  let s="";
+  for(let i=0;i<n;i++){const y=80-i*11;s+=`<path d="M31 ${y} 50 ${y-10} 69 ${y}"/>`}
+  return `<svg class="${c}" viewBox="0 0 100 116" fill="none" stroke="url(#${n>3?"gd":"sv"})" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 4 92 18v44c0 24-17 40-42 50C25 102 8 86 8 62V18z" fill="#0d1a2e"/>${n>2?'<path d="M50 11 85 23v39c0 20-14 34-35 42-21-8-35-22-35-42V23z" stroke-width="1.5"/>':""}${s}${n>4?'<circle cx="50" cy="15" r="3" fill="url(#gd)"/>':""}</svg>`;
+};
+
+const rows=a=>`<div class="acl">${a.map(([k,v])=>`<div><span class="l">${t(k)}</span><b>${v}</b></div>`).join("")}</div>`;
+
+const ID=()=>`<div class="id" id="idc">
+  <div class="r" style="justify-content:space-between">
+    <span class="r"><span class="mk">${MARK}</span><b class="wm">AEGIS</b></span>
+    <small>${t("identity")}</small>
+  </div>
+  <div class="r">
+    ${ins(RANK[profile.role],"ins")}
+    <div style="min-width:0">
+      <h2>${esc(profile.full_name||"—")}</h2>
+      <small>${NAMES[profile.role]} • ${esc(profile.branch||"—")}</small>
+    </div>
+  </div>
+  <div class="g">
+    <div><small>${t("pid")}</small><b>${pid()}</b></div>
+    <div><small>${t("status")}</small><b>${st()}</b></div>
+    <div><small>${t("since")}</small><b>${fd(profile.created_at)}</b></div>
+  </div>
+</div>`;
+
+function renderArchives(){
+  const filtered=ARCHIVES_DATA.filter(item=>{
+    const matchCat=archCat==="all"||item.cat===archCat;
+    const q=archQuery.trim().toLowerCase();
+    if(!q)return matchCat;
+    const hay=(item.id+" "+item.titleTr+" "+item.titleEn+" "+item.summaryTr+" "+item.summaryEn+" "+item.tags.join(" ")).toLowerCase();
+    return matchCat&&hay.includes(q);
+  });
+
+  const listHtml=filtered.length?filtered.map(item=>`
+    <article class="arch-item" data-arch-id="${item.id}">
+      <div class="arch-meta">
+        <span class="arch-code">${item.id} • ${item.level}</span>
+        <span>${lang==="tr"?item.dateTr:item.dateEn}</span>
+      </div>
+      <h4>${esc(lang==="tr"?item.titleTr:item.titleEn)}</h4>
+      <p>${esc(lang==="tr"?item.summaryTr:item.summaryEn)}</p>
+      <div class="arch-foot">
+        <span>${item.tags.slice(0,2).map(tg=>"#"+tg).join("  ")}</span>
+        <strong>${t("readDoc")}</strong>
+      </div>
+    </article>
+  `).join(""):`<div class="empty">${t("noMatch")}</div>`;
+
+  return `
+    <div class="panel">
+      <div class="arch-bar">
+        <div class="tabs" id="archTabs">
+          <button type="button" class="tab${archCat==="all"?" on":""}" data-cat="all">${t("catAll")}</button>
+          <button type="button" class="tab${archCat==="global"?" on":""}" data-cat="global">${t("catGlobal")}</button>
+          <button type="button" class="tab${archCat==="ops"?" on":""}" data-cat="ops">${t("catOps")}</button>
+          <button type="button" class="tab${archCat==="intel"?" on":""}" data-cat="intel">${t("catIntel")}</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="archSearch" value="${esc(archQuery)}" placeholder="${t("searchPh")}">
+        </div>
+      </div>
+      <div class="arch-list" id="archList">${listHtml}</div>
+    </div>
+  `;
+}
+
+function openArchiveModal(id){
+  const item=ARCHIVES_DATA.find(x=>x.id===id);
+  if(!item)return;
+  const m=$("archModal");
+  const title=lang==="tr"?item.titleTr:item.titleEn;
+  const date=lang==="tr"?item.dateTr:item.dateEn;
+  const paras=lang==="tr"?item.bodyTr:item.bodyEn;
+  m.innerHTML=`
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="arch-code">${item.id} • ${date}</div>
+          <h2>${esc(title)}</h2>
+        </div>
+        <button type="button" class="btn" id="closeModal">${t("close")}</button>
+      </div>
+      <span class="pill warn">${item.level}</span>
+      <div class="modal-body">${paras.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+      <div class="modal-tags">${item.tags.map(tg=>`<span class="tag">#${esc(tg)}</span>`).join("")}</div>
+    </div>
+  `;
+  m.classList.remove("hidden");
+  $("closeModal").focus();
+}
+
+$("archModal").addEventListener("click",e=>{
+  if(e.target===$("archModal")||e.target.closest("#closeModal"))$("archModal").classList.add("hidden");
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("archModal").classList.add("hidden")});
+
+const V={
+  overview:()=>`
+    <div class="directive">
+      <p>${t("directiveText")}</p>
+      <span>${t("directiveLabel")}</span>
+    </div>
+    <div class="tiles">
+      ${[["status",st()],["lvl",lv()],["div",esc(profile.branch||"—")],["since",fd(profile.created_at)]].map(([k,v])=>`<div class="panel tile"><small>${t(k)}</small><b>${v}</b></div>`).join("")}
+    </div>
+    <div class="two">
+      ${ID()}
+      <div class="panel">
+        <h3>${t("access")}</h3>
+        <p>${t("accessTxt")}</p>
+        ${rows(["admin","archives","activity"].map(k=>[k,`<span class="pill${canSee(MIN[k])?"":" off"}">${t(canSee(MIN[k])?"open":"locked")}</span>`]))}
+      </div>
+    </div>`,
+  identity:()=>`
+    <div class="two">
+      ${ID()}
+      <div class="panel">
+        <h3>${t("details")}</h3>
+        ${rows([["pid",pid()],["login",esc(profile.login_name||"—")],["lvl",lv()],["div",esc(profile.branch||"—")],["status",st()],["ver",t("verified")]])}
+      </div>
+    </div>`,
+  rank:()=>`
+    <div class="panel">
+      ${[5,4,3,2,1].map(n=>{
+        const r=Object.keys(RANK).find(k=>RANK[k]===n),me=RANK[profile.role]===n;
+        return `<div class="rk${me?" on":""}">${ins(n)}<div><b>0${n} ${NAMES[r]}</b><p>${t("r"+n)}</p></div>${me?`<span class="pill">${t("you")}</span>`:""}</div>`;
+      }).join("")}
+    </div>`,
+  org:()=>`
+    <div class="grid">
+      ${DIVS.map(d=>{const me=profile.branch===d;return `<div class="cell${me?" on":""}"><b>${d}</b>${me?`<span class="pill">${t("yourDiv")}</span>`:""}</div>`}).join("")}
+    </div>`,
+  global:()=>`
+    <div class="panel"><canvas class="gc" id="gc" aria-hidden="true"></canvas></div>
+    <div class="grid" style="margin-top:12px">
+      ${["am","eu","mea","apac"].map(k=>`<div class="cell"><b>${t(k)}</b><p>${t(k+"Desc")}</p></div>`).join("")}
+    </div>`,
+  personnel:()=>`
+    <div class="panel">
+      <h3>${t("personnel")}</h3>
+      <p>${t("dirTxt")}</p>
+      <div class="acl">
+        <div>
+          <span><b style="text-align:left">${esc(profile.full_name||"—")}</b><br><span class="l">${esc(profile.branch||"—")}</span></span>
+          <span class="pill">${st()}</span>
+        </div>
+      </div>
+    </div>`,
+  admin:()=>`
+    <div class="panel">
+      <h3>${t("create")}</h3>
+      <p>${t("rule")}</p>
+      <form id="inviteForm" class="form2">
+        <div class="f"><label for="newName">${t("fullName")}</label><input id="newName" maxlength="100" required autocomplete="name" placeholder="Alex Morgan"></div>
+        <div class="f"><label for="newEmail">${t("email")}</label><input id="newEmail" type="email" maxlength="254" required autocomplete="email" placeholder="person@example.com"></div>
+        <div class="f"><label for="newRole">${t("lvl")}</label><select id="newRole" required>${["recruit","officer","general",...(profile.role==="founder"?["director"]:[])].map(r=>`<option value="${r}">0${RANK[r]} ${NAMES[r]}</option>`).join("")}</select></div>
+        <div class="f"><label for="newBranch">${t("div")}</label><select id="newBranch" required>${DIVS.map(d=>`<option>${d}</option>`).join("")}</select></div>
+        <div class="w"><button class="gold" id="inviteSubmit" type="submit">${t("send")}</button><div class="msg" id="inviteMessage" role="status" aria-live="polite"></div></div>
+      </form>
+    </div>`,
+  archives:()=>renderArchives(),
+  activity:()=>`
+    <div class="panel">
+      <h3>${t("activity")}</h3>
+      <p>${t("s_activity")}</p>
+      <div class="empty">${t("none_activity")}</div>
+    </div>`
+};
+
+function bindArchives(){
+  const tabs=$("archTabs");
+  if(tabs){
+    tabs.addEventListener("click",e=>{
+      const b=e.target.closest(".tab");
+      if(b){archCat=b.dataset.cat;render()}
+    });
+  }
+  const s=$("archSearch");
+  if(s){
+    s.addEventListener("input",e=>{
+      archQuery=e.target.value;
+      const pos=e.target.selectionStart;
+      render();
+      const ns=$("archSearch");
+      if(ns){ns.focus();ns.setSelectionRange(pos,pos)}
+    });
+  }
+  const list=$("archList");
+  if(list){
+    list.addEventListener("click",e=>{
+      const card=e.target.closest(".arch-item");
+      if(card)openArchiveModal(card.dataset.archId);
+    });
+  }
+}
+
+function render(){
+  $("pageTitle").textContent=t(page);
+  $("pageSubtitle").textContent=page==="overview"?`${t("welcome")}, ${profile.full_name||""}`:t("s_"+page);
+  $("pageContent").innerHTML=MIN[page]&&!canSee(MIN[page])?`<div class="panel empty">${t("denied")}</div>`:V[page]();
+  if(page==="admin"&&$("inviteForm"))$("inviteForm").addEventListener("submit",createInvite);
+  if(page==="archives")bindArchives();
+  if(page==="global")globe($("gc"));
+  if($("idc"))tilt($("idc"));
+}
+
+function show(p){
+  page=p;
+  document.querySelectorAll("#nav button").forEach(b=>{
+    const on=b.dataset.p===p;
+    b.classList.toggle("on",on);
+    on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");
+  });
+  render();
+}
+const go=p=>vt(()=>{show(p);scrollTo(0,0)});
+
+$("nav").innerHTML=Object.keys(IC).map(k=>`<button data-p="${k}"${MIN[k]?' class="min"':""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg><span data-i="${k}"></span></button>`).join("");
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b&&b.dataset.p!==page)go(b.dataset.p)});
+$("m0").innerHTML=MARK;
+
+function tilt(el){
+  if(matchMedia("(pointer:coarse)").matches)return;
+  el.addEventListener("pointermove",e=>{
+    const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+    el.style.setProperty("--ry",x*9+"deg");
+    el.style.setProperty("--rx",-y*9+"deg");
+    el.style.setProperty("--sx",x*60+"%");
+  });
+  el.addEventListener("pointerleave",()=>["--rx","--ry","--sx"].forEach(k=>el.style.removeProperty(k)));
+}
+
+/* Globe Animation */
+function globe(cv){
+  if(!cv)return;
+  const x=cv.getContext("2d"),R=Math.PI/180,cT=Math.cos(.42),sT=Math.sin(.42),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const V=(la,lo)=>{la*=R;lo*=R;return[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]};
+  const L=[],C=[[40.7,-74],[51.5,0],[25.2,55.3],[1.4,103.8],[35.7,139.7],[-33.9,151.2],[-23.5,-46.6],[-1.3,36.8],[28.6,77.2],[37.8,-122.4],[41.0,28.9]].map(c=>V(c[0],c[1]));
+  for(let o=0;o<360;o+=30){const l=[];for(let a=-90;a<=90;a+=6)l.push(V(a,o));L.push(l)}
+  for(let a=-60;a<=60;a+=30){const l=[];for(let o=0;o<=360;o+=6)l.push(V(a,o));L.push(l)}
+  const A=[[0,1],[1,2],[2,3],[3,4],[4,5],[0,6],[1,7],[2,8],[9,0],[9,4],[7,2],[6,1],[1,10],[10,2]].map(([i,j])=>{
+    const u=C[i],w=C[j],th=Math.acos(u[0]*w[0]+u[1]*w[1]+u[2]*w[2]),s=Math.sin(th),p=[];
+    for(let n=0;n<=28;n++){const q=n/28,f=Math.sin((1-q)*th)/s,g=Math.sin(q*th)/s,k=1+.3*Math.sin(Math.PI*q)*th/Math.PI;p.push([(u[0]*f+w[0]*g)*k,(u[1]*f+w[1]*g)*k,(u[2]*f+w[2]*g)*k])}
+    return p;
+  });
+  let W=0,H=0,r=0,cx=0,cy=0,body,a=.9,ca=1,sa=0,last=0,raf=0,vis=false,px=0,py=0,pz=0;
+  const rot=v=>{const X=v[0]*ca+v[2]*sa,Z=v[2]*ca-v[0]*sa;px=cx+X*r;py=cy-(v[1]*cT-Z*sT)*r;pz=v[1]*sT+Z*cT};
+  function draw(ms){
+    ca=Math.cos(a);sa=Math.sin(a);x.clearRect(0,0,W,H);
+    x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=body;x.fill();x.lineWidth=1;x.strokeStyle="#c9a86755";x.stroke();
+    x.beginPath();for(const l of L){let pen=0;for(const v of l){rot(v);if(pz<0){pen=0;continue}pen?x.lineTo(px,py):x.moveTo(px,py);pen=1}}x.strokeStyle="#7fa6d63d";x.stroke();
+    x.lineWidth=1.5;x.strokeStyle="#e6d3a3b0";
+    for(const p of A){x.beginPath();let pen=0;for(const v of p){rot(v);if(pz<.03){pen=0;continue}pen?x.lineTo(px,py):x.moveTo(px,py);pen=1}x.stroke()}
+    x.fillStyle="#fff";A.forEach((p,i)=>{const q=((ms*2e-4+i*.17)%1)*28,k=q|0,f=q-k;rot(p[k]);const ax=px,ay=py;rot(p[k+1]);if(pz>.03){x.beginPath();x.arc(ax+(px-ax)*f,ay+(py-ay)*f,2.2,0,7);x.fill()}});
+    x.fillStyle="#e6d3a3";for(const c of C){rot(c);if(pz>0){x.beginPath();x.arc(px,py,3,0,7);x.fill()}}
+  }
+  function size(){
+    const d=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();W=b.width;H=b.height;if(!W||!H)return;
+    cv.width=W*d|0;cv.height=H*d|0;x.setTransform(d,0,0,d,0,0);r=Math.min(W,H)/2*.9;cx=W/2;cy=H/2;
+    body=x.createRadialGradient(cx-r*.3,cy-r*.35,r*.1,cx,cy,r);body.addColorStop(0,"#172b4d");body.addColorStop(1,"#060911");
+    if(still||!raf)draw(0);
+  }
+  function run(ms){if(!cv.isConnected||!vis){raf=0;return}a+=last?Math.min(ms-last,50)*8e-5:0;last=ms;draw(ms);raf=requestAnimationFrame(run)}
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){last=0;if(!still&&!raf)raf=requestAnimationFrame(run)}}).observe(cv);
+  new ResizeObserver(size).observe(cv);
+}
+
+/* Supabase Auth & Data */
+function configured(){return Boolean(SUPABASE_URL&&SUPABASE_PUBLISHABLE_KEY&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_PUBLISHABLE_KEY.includes("YOUR_"))}
+async function connect(){
+  if(sb)return sb;
+  if(!configured())throw new Error(t("loginConfig"));
+  const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  return sb;
+}
+async function getProfile(user){
+  const {data,error}=await sb.from("profiles").select("id,full_name,login_name,role,branch,status,created_at").eq("id",user.id).single();
+  if(error)throw error;
+  if(!data||data.status!=="active")throw new Error(t("profileInactive"));
+  if(!(data.role in RANK))throw new Error("Invalid account role.");
+  return data;
+}
+function showApp(p){
+  profile=p;
+  vt(()=>{
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    $("sess").classList.remove("hidden");
+    $("out").classList.remove("hidden");
+    $("sideName").textContent=p.full_name||"AEGIS";
+    $("sideRole").textContent=NAMES[p.role];
+    $("av").textContent=(p.full_name||"A").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+    document.querySelectorAll("#nav .min").forEach(b=>b.classList.toggle("hidden",!canSee(MIN[b.dataset.p])));
+    show("overview");scrollTo(0,0);
+  });
+}
+function reset(){
+  if(!profile)return;profile=null;
+  vt(()=>{
+    $("appView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+    $("sess").classList.add("hidden");
+    $("out").classList.add("hidden");
+    $("password").value="";
+  });
+}
+async function logout(){if(sb)await sb.auth.signOut();reset();setMessage("loginMessage",t("signedOut"),"success")}
+async function createInvite(e){
+  e.preventDefault();const b=$("inviteSubmit");b.disabled=true;setMessage("inviteMessage",t("verifying"));
+  try{
+    const body={full_name:$("newName").value.trim(),email:$("newEmail").value.trim().toLowerCase(),role:$("newRole").value,branch:$("newBranch").value};
+    const {data,error}=await sb.functions.invoke(CREATE_MEMBER_FUNCTION,{body});
+    if(error)throw error;if(data?.error)throw new Error(data.error);if(!data?.success)throw new Error(t("inviteFailed"));
+    setMessage("inviteMessage",t("sent"),"success");$("inviteForm").reset();notify(t("created"));
+  }catch(err){console.error("AEGIS invitation error:",err);setMessage("inviteMessage",err.message||t("inviteError"),"error")}
+  finally{b.disabled=false}
+}
+
+$("out").addEventListener("click",logout);
+$("togglePassword").addEventListener("click",()=>{
+  const i=$("password"),v=i.type==="password";
+  i.type=v?"text":"password";
+  $("togglePassword").textContent=t(v?"hide":"show");
+});
+$("lang").addEventListener("click",()=>{
+  lang=lang==="tr"?"en":"tr";
+  localStorage.setItem("aegis-language",lang);
+  translate();
+  if(profile)show(page);
+});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const b=$("loginSubmit");b.disabled=true;setMessage("loginMessage",t("signing"));
+  try{
+    await connect();
+    const id=$("loginIdentity").value.trim();let email=id;
+    if(!id.includes("@")){
+      const {data,error}=await sb.rpc("resolve_login_identity",{p_identity:id});
+      if(error)throw new Error(t("identityError"));
+      if(!data)throw new Error(t("identityMissing"));
+      email=data;
+    }
+    const {data,error}=await sb.auth.signInWithPassword({email,password:$("password").value});
+    if(error)throw error;
+    const p=await getProfile(data.user);setMessage("loginMessage","");showApp(p);
+  }catch(err){console.error("AEGIS sign-in error:",err);setMessage("loginMessage",err.message||t("network"),"error")}
+  finally{b.disabled=false}
+});
+
+async function boot(){
+  translate();$("year").textContent=new Date().getFullYear();globe($("gl"));
+  if(!configured()){setMessage("loginMessage",t("loginConfig"),"error");return}
+  try{
+    await connect();
+    const {data}=await sb.auth.getSession();
+    if(data.session){
+      try{showApp(await getProfile(data.session.user))}
+      catch(err){await sb.auth.signOut();setMessage("loginMessage",err.message,"error")}
+    }
+    sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")reset()});
+  }catch(err){console.error(err);setMessage("loginMessage",err.message||t("network"),"error")}
+}
+boot();
+</script>
+</body>
+</html>
