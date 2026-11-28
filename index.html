@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="AEGIS — Global Organization Platform">
+<title>AEGIS — Global Organization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--bg:#070b12;--ln:#22304a;--tx:#eef1f6;--mu:#8d9bb2;--gold:#c9a867;--blue:#7fa6d6;--ok:#8bc5a2;--bad:#e0908f;--serif:Newsreader,Georgia,serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100dvh;background:radial-gradient(1100px 650px at 85% -10%,#15253f,transparent 60%),var(--bg);color:var(--tx);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.hidden{display:none!important}
+.shell{max-width:1400px;margin:auto;overflow-x:clip;padding:max(18px,env(safe-area-inset-top)) clamp(16px,3vw,36px) max(24px,env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.2em}
+.brand small{display:block;font-size:11px;font-weight:500;letter-spacing:.03em;color:var(--mu)}
+.mk svg{width:28px;height:33px;display:block}
+.acts{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--ln);background:#0c1424;border-radius:10px;padding:8px 13px;transition:border-color .2s,background-color .2s}
+.btn:hover{border-color:#4a6485;background:#12203a}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #3d6350;color:#a6d3b4;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.pill.off{border-color:#46526a;color:var(--mu)}.pill.off:before{background:#6f8296}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);gap:clamp(24px,6vw,90px);align-items:center;min-height:calc(100dvh - 130px);padding:24px 0 40px}
+.globe{position:absolute;left:-14%;top:50%;width:min(130vw,880px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.copy,.card{position:relative}
+.hero h1{font:500 clamp(46px,7vw,92px)/1 var(--serif);letter-spacing:-.025em;margin:0}
+.lead{max-width:30em;color:#b6c2d4;font-size:17px;margin:22px 0 0}
+.card{background:#0d1626ee;border:1px solid #2c3d5a;border-radius:20px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px #0008}
+.card h2{font:500 28px/1.2 var(--serif);margin:0 0 18px}
+.f{margin:14px 0}.f label{display:block;color:#b4c1d3;font-size:13px;margin-bottom:6px}
+input,select{width:100%;padding:12px 13px;background:#080f1b;border:1px solid #2e4160;border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:#8aa9c9;box-shadow:0 0 0 3px #7fa6d61f}
+.pw{display:flex}.pw input{border-radius:10px 0 0 10px}.pw button{border:1px solid #2e4160;border-left:0;background:#101d31;border-radius:0 10px 10px 0;padding:0 14px}
+.gold{border:0;border-radius:10px;padding:13px 18px;font-weight:700;color:#141008;background:linear-gradient(100deg,#b8985a,#e6d3a3);transition:filter .2s,transform .2s}
+.gold:hover{filter:brightness(1.08)}.gold:active{transform:scale(.985)}.gold:disabled{opacity:.55;cursor:wait}
+.full{width:100%;margin-top:6px}
+.msg{min-height:22px;margin-top:10px;font-size:13px;color:var(--gold);overflow-wrap:anywhere}.msg.error{color:var(--bad)}.msg.success{color:var(--ok)}
+.note{font-size:12.5px;color:var(--mu);margin:14px 0 0;padding-top:14px;border-top:1px solid var(--ln)}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d2{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);gap:24px;padding-top:12px}
+main{min-width:0}
+.side{position:sticky;top:16px;align-self:start;background:#0b1322;border:1px solid var(--ln);border-radius:16px;padding:12px}
+.nav{display:grid;gap:3px}
+.nav button{display:flex;gap:11px;align-items:center;border:0;background:none;border-radius:10px;padding:10px 12px;text-align:left;color:#aebbd0;transition:background-color .2s,color .2s}
+.nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav button:hover{background:#ffffff0a;color:#fff}
+.nav button.on{background:#16253f;color:#fff;box-shadow:inset 2px 0 var(--gold)}
+.me{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px 6px 4px;border-top:1px solid var(--ln);min-width:0}
+.av{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#34496a,#17263c);display:grid;place-items:center;color:#e6d3a3;font-weight:700;flex:none}
+.me strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me small{color:var(--mu);font-size:12px}
+.ph{margin:4px 0 22px}.ph h1{font:500 clamp(30px,4vw,42px)/1.1 var(--serif);letter-spacing:-.015em;margin:0}.ph p{margin:6px 0 0;color:var(--mu)}
+.panel{background:linear-gradient(160deg,#121d31,#0d1626);border:1px solid var(--ln);border-radius:16px;padding:20px;contain:layout paint}
+.panel h3{margin:0 0 10px;font-size:16px}.panel p{color:var(--mu);margin:6px 0;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.tile small{color:var(--mu);font-size:13px}.tile b{display:block;font:500 26px/1.15 var(--serif);margin-top:6px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;align-items:start}
+.acl{display:grid;gap:8px;margin-top:10px}
+.acl>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:#0b1424}
+.acl .l{color:var(--mu);font-size:13px}.acl b{font-weight:600;font-size:14px;overflow-wrap:anywhere;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cell{border:1px solid var(--ln);border-radius:12px;padding:16px;background:#0b1424}.cell.on{border-color:var(--gold)}
+.cell b{display:block;font:500 19px var(--serif);margin-bottom:6px}.cell p{margin:0;color:var(--mu);font-size:13px}
+.rk{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--ln)}
+.rk:first-child{border:0}.rk svg{width:52px;height:60px}.rk b{font:500 20px var(--serif)}.rk.on b{color:var(--gold)}.rk p{margin:2px 0 0}
+.gc{display:block;width:100%;aspect-ratio:1.7;max-height:540px}
+.id{position:relative;width:min(100%,500px);aspect-ratio:1.586;min-height:215px;border-radius:20px;padding:clamp(14px,3.4vw,24px);background:linear-gradient(135deg,#1a2a46,#0a1220 62%);border:1px solid #435a7e;box-shadow:0 30px 70px #0009;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.id:after{content:"";position:absolute;inset:-50% -20%;background:linear-gradient(110deg,transparent 42%,#ffffff1f 50%,transparent 58%);transform:translateX(var(--sx,-35%));transition:transform .18s ease-out;pointer-events:none}
+.r{display:flex;gap:14px;align-items:center}.id .ins{width:clamp(48px,13vw,72px);flex:none}
+.id h2{font:500 clamp(20px,5vw,28px)/1.1 var(--serif);margin:0}.wm{letter-spacing:.2em}
+.id small{display:block;color:var(--mu);font-size:12px}
+.g{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}.g b{display:block;font-size:14px}
+.empty{padding:24px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:12px}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form2 .w{grid-column:1/-1;margin-top:6px}
+.toast{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));max-width:360px;background:#16263f;border:1px solid #526b83;border-radius:12px;padding:13px 16px;box-shadow:0 20px 50px #0009;z-index:20;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid #ffffff12;color:#6f8296;font-size:12px}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-top:8px}.globe{left:50%;top:-20px;width:140vw;transform:translateX(-50%);opacity:.6}.copy{padding:12vw 0 4vw}.app{grid-template-columns:1fr}.side{position:static}.nav{display:flex;overflow-x:auto;scrollbar-width:none}.nav button{white-space:nowrap}.me{display:none}.two{grid-template-columns:1fr}}
+@media(max-width:700px){#sess,.brand small{display:none}}
+@media(max-width:480px){.form2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e5b8"/><stop offset=".5" stop-color="#b48d47"/><stop offset="1" stop-color="#ecd9a2"/></linearGradient>
+<linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#8795a8"/><stop offset="1" stop-color="#dfe6ee"/></linearGradient>
+</defs></svg>
+<div class="shell">
+ <header class="top">
+  <div class="brand"><span class="mk" id="m0"></span><div>AEGIS<small data-i="tag"></small></div></div>
+  <div class="acts"><span class="pill hidden" id="sess" data-i="session"></span><button class="btn" id="lang" type="button" aria-label="Language">TR</button><button class="btn hidden" id="out" type="button" data-i="signout"></button></div>
+ </header>
+
+ <section id="loginView" class="hero">
+  <canvas class="globe" id="gl" aria-hidden="true"></canvas>
+  <div class="copy rise"><h1 data-i="head"></h1><p class="lead" data-i="intro"></p></div>
+  <form class="card rise d2" id="loginForm">
+   <h2 data-i="verify"></h2>
+   <div class="f"><label for="loginIdentity" data-i="lid"></label><input id="loginIdentity" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="FOUNDER-05" required></div>
+   <div class="f"><label for="password" data-i="password"></label><div class="pw"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="togglePassword" data-i="show"></button></div></div>
+   <button class="gold full" id="loginSubmit" type="submit" data-i="enter"></button>
+   <div class="msg" id="loginMessage" role="status" aria-live="polite"></div>
+   <p class="note" data-i="notice"></p>
+  </form>
+ </section>
+
+ <section id="appView" class="app hidden">
+  <aside class="side"><nav class="nav" id="nav"></nav><div class="me"><div class="av" id="av">A</div><div><strong id="sideName"></strong><small id="sideRole"></small></div></div></aside>
+  <main><div class="ph"><h1 id="pageTitle"></h1><p id="pageSubtitle"></p></div><div id="pageContent"></div></main>
+ </section>
+
+ <footer class="foot"><span>AEGIS Global Organization</span><span>© <span id="year"></span></span></footer>
+</div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script type="module">
+const SUPABASE_URL="https://pdfjncizpxaqnhffvqsb.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ASDgPo4dWqT8J3bpvYB4dw_F7QE_LzZ";
+const CREATE_MEMBER_FUNCTION="admin-create-member";
+const RANK={recruit:1,officer:2,general:3,director:4,founder:5};
+const NAMES={recruit:"Recruit",officer:"Officer",general:"General",director:"Director",founder:"Founder"};
+const DIVS=["Administration","Research","Technology","Operations","Public Affairs","Communications"];
+const MIN={admin:"director",archives:"general",activity:"officer"};
+const IC={overview:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",identity:"M3 6h18v12H3zM7 11h4M7 14h6M15 10h3v4h-3z",rank:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",org:"M4 20V8l8-4 8 4v12M9 20v-6h6v6",global:"M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",personnel:"M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a2.5 2.5 0 100-5M21 19c0-2-1.5-3.6-4-4",admin:"M12 8v8M8 12h8M4 4h16v16H4z",archives:"M4 5h16v4H4zM6 9v10h12V9M10 13h4",activity:"M3 12h4l3-8 4 16 3-8h4"};
+const MARK='<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8l-2 22c-3 9-9 13-15 16C14 43 8 39 5 30L3 8z" fill="none" stroke="url(#gd)" stroke-width="2"/><path d="m20 13 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="url(#gd)"/></svg>';
+let sb=null,profile=null,page="overview",lang=localStorage.getItem("aegis-language")||"tr";
+const $=id=>document.getElementById(id);
+
+const D={
+tag:["Küresel organizasyon platformu","Global organization platform"],
+head:["Erişim hak edilir.","Access is earned."],
+intro:["Küresel organizasyonumuz için dijital kimlik, personel ve komuta platformu.","The digital identity, personnel and command platform for our global organization."],
+verify:["Kimlik doğrulama","Identity verification"],lid:["Kullanıcı kimliği veya e-posta","Identity or email"],
+password:["Şifre","Password"],show:["Göster","Show"],hide:["Gizle","Hide"],enter:["Portala giriş","Enter portal"],
+notice:["Üyelik herkese açık değildir. Davetleri yalnızca yetkili yöneticiler oluşturur. Şifrenizi kimseyle paylaşmayın.","Membership is not public. Only authorized administrators create invitations. Never share your password."],
+signing:["Kimlik doğrulanıyor…","Verifying identity…"],signedOut:["Oturum kapatıldı.","You have signed out."],
+loginConfig:["Supabase bağlantı ayarları eksik.","Supabase connection settings are missing."],
+network:["Bağlantı kurulamadı. İnternet bağlantınızı kontrol edin.","Connection failed. Check your internet connection."],
+profileInactive:["Profiliniz aktif değil. Hesabın yönetici tarafından etkinleştirilmesi gerekir.","Your profile is not active. An administrator must activate the account."],
+identityMissing:["Bu kullanıcı kimliği bulunamadı.","This identity was not found."],
+identityError:["Kullanıcı kimliği çözümlenemedi. Supabase RPC ayarını kontrol edin.","Identity lookup failed. Check the Supabase RPC configuration."],
+signout:["Çıkış yap","Sign out"],session:["Oturum doğrulandı","Session verified"],
+overview:["Komuta merkezi","Command center"],identity:["Dijital kimlik","Digital identity"],rank:["Rütbe ve armalar","Rank and insignia"],org:["Organizasyon","Organization"],global:["Küresel ağ","Global network"],personnel:["Personel","Personnel"],admin:["Yönetim","Administration"],archives:["Arşivler","Archives"],activity:["İşlem kayıtları","Activity records"],
+welcome:["Hoş geldiniz","Welcome"],
+s_identity:["AEGIS personel kimliğiniz.","Your AEGIS personnel credential."],s_rank:["Beş rütbe ve her birinin arması.","Five ranks and the insignia for each."],
+s_org:["AEGIS birimleri ve sizin yeriniz.","AEGIS divisions and where you sit."],s_global:["Bölgeler arası üyelik ağı.","The membership network across regions."],
+s_personnel:["Personel kayıtlarına erişim veritabanı politikalarıyla sınırlıdır.","Personnel record access is limited by database policies."],
+s_admin:["Yeni personel daveti oluşturun.","Create a new personnel invitation."],s_archives:["Korumalı kurumsal belgeler.","Protected organization documents."],s_activity:["Hesap ve organizasyon işlem geçmişi.","Account and organization history."],
+status:["Hesap durumu","Account status"],lvl:["Erişim düzeyi","Access level"],div:["Birim","Division"],since:["Katılım tarihi","Member since"],
+active:["Aktif","Active"],pending:["Beklemede","Pending"],pid:["Personel kimliği","Personnel ID"],login:["Giriş adı","Login name"],ver:["Doğrulama","Verification"],verified:["Doğrulandı","Verified"],details:["Kimlik ayrıntıları","Credential details"],
+access:["Erişiminiz","Your access"],accessTxt:["Bölümler rütbenize göre açılır. Yetkiler sunucuda da doğrulanır.","Sections unlock with your rank. Permissions are also enforced on the server."],open:["Açık","Open"],locked:["Kilitli","Locked"],
+r1:["Giriş seviyesi. Kendi kimliğine erişir.","Entry level. Access to your own identity."],r2:["İşlem kayıtlarını görüntüler.","Can view activity records."],r3:["Arşivlere erişir.","Can open the archives."],
+r4:["General'e kadar davet oluşturur.","Can invite members up to General."],r5:["Director dahil davet oluşturur.","Can invite members up to Director."],
+you:["Düzeyiniz","Your level"],yourDiv:["Biriminiz","Your division"],
+am:["Amerika","Americas"],eu:["Avrupa","Europe"],mea:["Orta Doğu ve Afrika","Middle East and Africa"],apac:["Asya-Pasifik","Asia-Pacific"],regNote:["Bölge verileri henüz bağlanmadı.","Regional data is not connected yet."],
+dirTxt:["Güvenlik politikası yalnızca kendi profilinizi okumanıza izin verir. Tüm personeli listelemek için güvenli bir sunucu fonksiyonu gerekir.","The security policy lets you read only your own profile. Listing all personnel needs a secure server function."],
+create:["Yeni personel daveti","New personnel invitation"],rule:["Director, Founder veya başka bir Director oluşturamaz. Founder, Director dahil alt seviyelerde davet oluşturabilir.","A Director cannot create a Founder or another Director. A Founder can invite members at lower levels, including Directors."],
+fullName:["Ad soyad","Full name"],email:["E-posta","Email"],send:["Davet oluştur","Create invitation"],verifying:["Davet yetkisi doğrulanıyor…","Verifying invitation permissions…"],
+sent:["Davet isteği sunucuya gönderildi. E-posta davetini kontrol edin.","Invitation request sent. Check the invitation email."],created:["Davet oluşturuldu.","Invitation created."],
+inviteError:["Davet oluşturulamadı.","Could not create invitation."],inviteFailed:["İstek başarısız oldu. Fonksiyon ve yetki ayarlarını kontrol edin.","The request failed. Check the function and permission settings."],
+denied:["Bu bölüme erişim yetkiniz bulunmuyor.","You are not authorized to access this section."],
+none_archives:["Arşiv tabloları ve erişim politikaları henüz kurulmadı.","Archive tables and access policies are not configured yet."],
+none_activity:["İşlem tabloları ve sunucu tarafı kayıt henüz kurulmadı.","Activity tables and server-side logging are not configured yet."]
+};
+const t=k=>(D[k]||[k,k])[lang==="tr"?0:1];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fd=d=>d?new Date(d).toLocaleDateString(lang==="tr"?"tr-TR":"en-GB",{day:"numeric",month:"short",year:"numeric"}):"—";
+const vt=f=>document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches?document.startViewTransition(f):f();
+const canSee=m=>!m||(RANK[profile?.role]||0)>=RANK[m];
+const pid=()=>"AG-"+profile.id.replace(/-/g,"").slice(0,6).toUpperCase();
+const lv=()=>`0${RANK[profile.role]} ${NAMES[profile.role]}`;
+const st=()=>t(profile.status==="active"?"active":"pending");
+function setMessage(id,msg,type=""){const e=$(id);if(!e)return;e.textContent=msg;e.className="msg"+(type?" "+type:"")}
+function notify(m){const e=$("toast");e.textContent=m;e.classList.remove("hidden");clearTimeout(notify.id);notify.id=setTimeout(()=>e.classList.add("hidden"),4200)}
+function translate(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$("lang").textContent=lang.toUpperCase()}
+
+/* Rank insignia: one distinct shield per rank (1–5 chevrons, inner border from 3, crest at 5) */
+const ins=(n,c="")=>{let s="";for(let i=0;i<n;i++){const y=80-i*11;s+=`<path d="M31 ${y} 50 ${y-10} 69 ${y}"/>`}
+return `<svg class="${c}" viewBox="0 0 100 116" fill="none" stroke="url(#${n>3?"gd":"sv"})" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 4 92 18v44c0 24-17 40-42 50C25 102 8 86 8 62V18z" fill="#0d1a2e"/>${n>2?'<path d="M50 11 85 23v39c0 20-14 34-35 42-21-8-35-22-35-42V23z" stroke-width="1.5"/>':""}${s}${n>4?'<circle cx="50" cy="15" r="3" fill="url(#gd)"/>':""}</svg>`};
+const rows=a=>`<div class="acl">${a.map(([k,v])=>`<div><span class="l">${t(k)}</span><b>${v}</b></div>`).join("")}</div>`;
+const ID=()=>`<div class="id" id="idc"><div class="r" style="justify-content:space-between"><span class="r"><span class="mk">${MARK}</span><b class="wm">AEGIS</b></span><small>${t("identity")}</small></div><div class="r">${ins(RANK[profile.role],"ins")}<div><h2>${esc(profile.full_name||"—")}</h2><small>${NAMES[profile.role]}, ${esc(profile.branch||"—")}</small></div></div><div class="g"><div><small>${t("pid")}</small><b>${pid()}</b></div><div><small>${t("status")}</small><b>${st()}</b></div><div><small>${t("since")}</small><b>${fd(profile.created_at)}</b></div></div></div>`;
+
+const V={
+overview:()=>`<div class="tiles">${[["status",st()],["lvl",lv()],["div",esc(profile.branch||"—")],["since",fd(profile.created_at)]].map(([k,v])=>`<div class="panel tile"><small>${t(k)}</small><b>${v}</b></div>`).join("")}</div><div class="two">${ID()}<div class="panel"><h3>${t("access")}</h3><p>${t("accessTxt")}</p>${rows(["admin","archives","activity"].map(k=>[k,`<span class="pill${canSee(MIN[k])?"":" off"}">${t(canSee(MIN[k])?"open":"locked")}</span>`]))}</div></div>`,
+identity:()=>`<div class="two">${ID()}<div class="panel"><h3>${t("details")}</h3>${rows([["pid",pid()],["login",esc(profile.login_name||"—")],["lvl",lv()],["div",esc(profile.branch||"—")],["status",st()],["ver",t("verified")]])}</div></div>`,
+rank:()=>`<div class="panel">${[5,4,3,2,1].map(n=>{const r=Object.keys(RANK).find(k=>RANK[k]===n),me=RANK[profile.role]===n;return `<div class="rk${me?" on":""}">${ins(n)}<div><b>0${n} ${NAMES[r]}</b><p>${t("r"+n)}</p></div>${me?`<span class="pill">${t("you")}</span>`:""}</div>`}).join("")}</div>`,
+org:()=>`<div class="grid">${DIVS.map(d=>{const me=profile.branch===d;return `<div class="cell${me?" on":""}"><b>${d}</b>${me?`<span class="pill">${t("yourDiv")}</span>`:""}</div>`}).join("")}</div>`,
+global:()=>`<div class="panel"><canvas class="gc" id="gc" aria-hidden="true"></canvas></div><div class="grid" style="margin-top:12px">${["am","eu","mea","apac"].map(k=>`<div class="cell"><b>${t(k)}</b><p>${t("regNote")}</p></div>`).join("")}</div>`,
+personnel:()=>`<div class="panel"><h3>${t("personnel")}</h3><p>${t("dirTxt")}</p><div class="acl"><div><span><b style="text-align:left">${esc(profile.full_name||"—")}</b><br><span class="l">${esc(profile.branch||"—")}</span></span><span class="pill">${st()}</span></div></div></div>`,
+admin:()=>`<div class="panel"><h3>${t("create")}</h3><p>${t("rule")}</p><form id="inviteForm" class="form2"><div class="f"><label for="newName">${t("fullName")}</label><input id="newName" maxlength="100" required autocomplete="name" placeholder="Alex Morgan"></div><div class="f"><label for="newEmail">${t("email")}</label><input id="newEmail" type="email" maxlength="254" required autocomplete="email" placeholder="person@example.com"></div><div class="f"><label for="newRole">${t("lvl")}</label><select id="newRole" required>${["recruit","officer","general",...(profile.role==="founder"?["director"]:[])].map(r=>`<option value="${r}">0${RANK[r]} ${NAMES[r]}</option>`).join("")}</select></div><div class="f"><label for="newBranch">${t("div")}</label><select id="newBranch" required>${DIVS.map(d=>`<option>${d}</option>`).join("")}</select></div><div class="w"><button class="gold" id="inviteSubmit" type="submit">${t("send")}</button><div class="msg" id="inviteMessage" role="status" aria-live="polite"></div></div></form></div>`,
+archives:()=>`<div class="panel"><h3>${t("archives")}</h3><p>${t("s_archives")}</p><div class="empty">${t("none_archives")}</div></div>`,
+activity:()=>`<div class="panel"><h3>${t("activity")}</h3><p>${t("s_activity")}</p><div class="empty">${t("none_activity")}</div></div>`
+};
+function render(){
+ $("pageTitle").textContent=t(page);
+ $("pageSubtitle").textContent=page==="overview"?`${t("welcome")}, ${profile.full_name||""}`:t("s_"+page);
+ $("pageContent").innerHTML=MIN[page]&&!canSee(MIN[page])?`<div class="panel empty">${t("denied")}</div>`:V[page]();
+ if(page==="admin"&&$("inviteForm"))$("inviteForm").addEventListener("submit",createInvite);
+ if(page==="global")globe($("gc"));
+ if($("idc"))tilt($("idc"));
+}
+function show(p){page=p;document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.p===p;b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});render()}
+const go=p=>vt(()=>{show(p);scrollTo(0,0)});
+$("nav").innerHTML=Object.keys(IC).map(k=>`<button data-p="${k}"${MIN[k]?' class="min"':""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg><span data-i="${k}"></span></button>`).join("");
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b&&b.dataset.p!==page)go(b.dataset.p)});
+$("m0").innerHTML=MARK;
+
+function tilt(el){
+ el.addEventListener("pointermove",e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.style.setProperty("--ry",x*10+"deg");el.style.setProperty("--rx",-y*10+"deg");el.style.setProperty("--sx",x*60+"%")});
+ el.addEventListener("pointerleave",()=>["--rx","--ry","--sx"].forEach(k=>el.style.removeProperty(k)));
+}
+
+/* Globe: canvas, delta-time rotation (refresh-rate independent), paused offscreen, DPR capped at 2 */
+function globe(cv){
+ const x=cv.getContext("2d"),R=Math.PI/180,cT=Math.cos(.42),sT=Math.sin(.42),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const V=(la,lo)=>{la*=R;lo*=R;return[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]};
+ const L=[],C=[[40.7,-74],[51.5,0],[25.2,55.3],[1.4,103.8],[35.7,139.7],[-33.9,151.2],[-23.5,-46.6],[-1.3,36.8],[28.6,77.2],[37.8,-122.4]].map(c=>V(c[0],c[1]));
+ for(let o=0;o<360;o+=30){const l=[];for(let a=-90;a<=90;a+=6)l.push(V(a,o));L.push(l)}
+ for(let a=-60;a<=60;a+=30){const l=[];for(let o=0;o<=360;o+=6)l.push(V(a,o));L.push(l)}
+ const A=[[0,1],[1,2],[2,3],[3,4],[4,5],[0,6],[1,7],[2,8],[9,0],[9,4],[7,2],[6,1]].map(([i,j])=>{const u=C[i],w=C[j],th=Math.acos(u[0]*w[0]+u[1]*w[1]+u[2]*w[2]),s=Math.sin(th),p=[];for(let n=0;n<=28;n++){const q=n/28,f=Math.sin((1-q)*th)/s,g=Math.sin(q*th)/s,k=1+.3*Math.sin(Math.PI*q)*th/Math.PI;p.push([(u[0]*f+w[0]*g)*k,(u[1]*f+w[1]*g)*k,(u[2]*f+w[2]*g)*k])}return p});
+ let W=0,H=0,r=0,cx=0,cy=0,body,a=.9,ca=1,sa=0,last=0,raf=0,vis=false,px=0,py=0,pz=0;
+ const rot=v=>{const X=v[0]*ca+v[2]*sa,Z=v[2]*ca-v[0]*sa;px=cx+X*r;py=cy-(v[1]*cT-Z*sT)*r;pz=v[1]*sT+Z*cT};
+ function draw(ms){
+  ca=Math.cos(a);sa=Math.sin(a);x.clearRect(0,0,W,H);
+  x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=body;x.fill();x.lineWidth=1;x.strokeStyle="#c9a86755";x.stroke();
+  x.beginPath();for(const l of L){let pen=0;for(const v of l){rot(v);if(pz<0){pen=0;continue}pen?x.lineTo(px,py):x.moveTo(px,py);pen=1}}x.strokeStyle="#7fa6d63d";x.stroke();
+  x.lineWidth=1.5;x.strokeStyle="#e6d3a3b0";
+  for(const p of A){x.beginPath();let pen=0;for(const v of p){rot(v);if(pz<.03){pen=0;continue}pen?x.lineTo(px,py):x.moveTo(px,py);pen=1}x.stroke()}
+  x.fillStyle="#fff";A.forEach((p,i)=>{const q=((ms*2e-4+i*.17)%1)*28,k=q|0,f=q-k;rot(p[k]);const ax=px,ay=py;rot(p[k+1]);if(pz>.03){x.beginPath();x.arc(ax+(px-ax)*f,ay+(py-ay)*f,2.2,0,7);x.fill()}});
+  x.fillStyle="#e6d3a3";for(const c of C){rot(c);if(pz>0){x.beginPath();x.arc(px,py,3,0,7);x.fill()}}
+ }
+ function size(){
+  const d=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();W=b.width;H=b.height;if(!W||!H)return;
+  cv.width=W*d|0;cv.height=H*d|0;x.setTransform(d,0,0,d,0,0);r=Math.min(W,H)/2*.9;cx=W/2;cy=H/2;
+  body=x.createRadialGradient(cx-r*.3,cy-r*.35,r*.1,cx,cy,r);body.addColorStop(0,"#172b4d");body.addColorStop(1,"#070b12");
+  if(still||!raf)draw(0);
+ }
+ function run(ms){if(!cv.isConnected||!vis){raf=0;return}a+=last?Math.min(ms-last,50)*8e-5:0;last=ms;draw(ms);raf=requestAnimationFrame(run)}
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){last=0;if(!still&&!raf)raf=requestAnimationFrame(run)}}).observe(cv);
+ new ResizeObserver(size).observe(cv);
+}
+
+/* Supabase (unchanged logic) */
+function configured(){return Boolean(SUPABASE_URL&&SUPABASE_PUBLISHABLE_KEY&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_PUBLISHABLE_KEY.includes("YOUR_"))}
+async function connect(){
+ if(sb)return sb;
+ if(!configured())throw new Error(t("loginConfig"));
+ const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+ sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ return sb;
+}
+async function getProfile(user){
+ const {data,error}=await sb.from("profiles").select("id,full_name,login_name,role,branch,status,created_at").eq("id",user.id).single();
+ if(error)throw error;
+ if(!data||data.status!=="active")throw new Error(t("profileInactive"));
+ if(!(data.role in RANK))throw new Error("Invalid account role.");
+ return data;
+}
+function showApp(p){
+ profile=p;
+ vt(()=>{
+  $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("sess").classList.remove("hidden");$("out").classList.remove("hidden");
+  $("sideName").textContent=p.full_name||"AEGIS";$("sideRole").textContent=NAMES[p.role];
+  $("av").textContent=(p.full_name||"A").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+  document.querySelectorAll("#nav .min").forEach(b=>b.classList.toggle("hidden",!canSee(MIN[b.dataset.p])));
+  show("overview");scrollTo(0,0);
+ });
+}
+function reset(){
+ if(!profile)return;profile=null;
+ vt(()=>{$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");$("sess").classList.add("hidden");$("out").classList.add("hidden");$("password").value=""});
+}
+async function logout(){if(sb)await sb.auth.signOut();reset();setMessage("loginMessage",t("signedOut"),"success")}
+async function createInvite(e){
+ e.preventDefault();const b=$("inviteSubmit");b.disabled=true;setMessage("inviteMessage",t("verifying"));
+ try{
+  const body={full_name:$("newName").value.trim(),email:$("newEmail").value.trim().toLowerCase(),role:$("newRole").value,branch:$("newBranch").value};
+  const {data,error}=await sb.functions.invoke(CREATE_MEMBER_FUNCTION,{body});
+  if(error)throw error;if(data?.error)throw new Error(data.error);if(!data?.success)throw new Error(t("inviteFailed"));
+  setMessage("inviteMessage",t("sent"),"success");$("inviteForm").reset();notify(t("created"));
+ }catch(err){console.error("AEGIS invitation error:",err);setMessage("inviteMessage",err.message||t("inviteError"),"error")}
+ finally{b.disabled=false}
+}
+$("out").addEventListener("click",logout);
+$("togglePassword").addEventListener("click",()=>{const i=$("password"),v=i.type==="password";i.type=v?"text":"password";$("togglePassword").textContent=t(v?"hide":"show")});
+$("lang").addEventListener("click",()=>{lang=lang==="tr"?"en":"tr";localStorage.setItem("aegis-language",lang);translate();if(profile)show(page)});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const b=$("loginSubmit");b.disabled=true;setMessage("loginMessage",t("signing"));
+ try{
+  await connect();
+  const id=$("loginIdentity").value.trim();let email=id;
+  if(!id.includes("@")){
+   const {data,error}=await sb.rpc("resolve_login_identity",{p_identity:id});
+   if(error)throw new Error(t("identityError"));
+   if(!data)throw new Error(t("identityMissing"));
+   email=data;
+  }
+  const {data,error}=await sb.auth.signInWithPassword({email,password:$("password").value});
+  if(error)throw error;
+  const p=await getProfile(data.user);setMessage("loginMessage","");showApp(p);
+ }catch(err){console.error("AEGIS sign-in error:",err);setMessage("loginMessage",err.message||t("network"),"error")}
+ finally{b.disabled=false}
+});
+async function boot(){
+ translate();$("year").textContent=new Date().getFullYear();globe($("gl"));
+ if(!configured()){setMessage("loginMessage",t("loginConfig"),"error");return}
+ try{
+  await connect();
+  const {data}=await sb.auth.getSession();
+  if(data.session){
+   try{showApp(await getProfile(data.session.user))}
+   catch(err){await sb.auth.signOut();setMessage("loginMessage",err.message,"error")}
+  }
+  sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")reset()});
+ }catch(err){console.error(err);setMessage("loginMessage",err.message||t("network"),"error")}
+}
+boot();
+</script>
+</body>
+</html>
